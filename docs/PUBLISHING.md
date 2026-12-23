@@ -35,7 +35,7 @@ The workflow overwrites `version`, `url`, `manifest`, `download`, `bugs`, `readm
 
 1. Change the code, run `npm test`, try it in Foundry.
 2. Add `## [0.2.0]` at the top of `CHANGELOG.md`.
-3. Commit, `git tag v0.2.0`, `git push origin main v0.2.0`.
+3. Set the same version in `module.json` (`version` and `download`) and `package.json`, commit, and push to `main`. The workflow sees the new version number, runs the tests, and publishes the release with its tag. A push that doesn't change the version releases nothing. Pushing a tag by hand still works.
 
 Make other versions of the module by branching (for example a `v2` branch for a Foundry version that needs a different code path) and using the same tag flow; set `compatibility` in `module.json` accordingly.
 
